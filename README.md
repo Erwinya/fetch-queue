@@ -6,6 +6,11 @@ Demonstrates concurrent Fetch jobs with a concurrency pool, retries, and AbortCo
 
 Complete: queue helpers, accessible demo page, styles, and CI.
 
+
+## Screenshot
+
+![Fetch Queue demo](docs/demo.png)
+
 ## Run
 
 ```powershell
