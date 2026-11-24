@@ -22,11 +22,14 @@ const urls = [
 runBtn.addEventListener("click", async () => {
   const concurrency = Number(document.getElementById("concurrency").value) || 2;
   const retries = Number(document.getElementById("retries").value) || 0;
+  const baseDelayMs = Number(document.getElementById("base-delay").value) || 200;
   controller = new AbortController();
   runBtn.disabled = true;
   abortBtn.disabled = false;
   logEl.textContent = "";
-  log(`Starting ${urls.length} jobs · concurrency=${concurrency} · retries=${retries}`);
+  log(
+    `Starting ${urls.length} jobs · concurrency=${concurrency} · retries=${retries} · baseDelay=${baseDelayMs}ms`,
+  );
 
   try {
     const results = await mapPool(
@@ -35,10 +38,11 @@ runBtn.addEventListener("click", async () => {
       (url, index, signal) =>
         fetchWithRetry(url, {
           retries,
+          baseDelayMs,
           signal,
-          onAttempt: (attempt) => log(`[${index + 1}] attempt ${attempt} → ${url}`),
+          onAttempt: (attempt) => log(`[${index + 1}] attempt ${attempt} -> ${url}`),
         }),
-      controller.signal
+      controller.signal,
     );
     for (const result of results) {
       if (result.ok) log(`OK ${result.status} ${result.url} (${result.bytes} bytes, ${result.attempts} attempts)`);

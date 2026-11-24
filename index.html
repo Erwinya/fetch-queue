@@ -19,6 +19,7 @@
     <section class="panel controls" aria-label="Queue controls">
       <label for="concurrency">Concurrency<input id="concurrency" type="number" min="1" max="8" value="2" /></label>
       <label for="retries">Retries<input id="retries" type="number" min="0" max="5" value="2" /></label>
+      <label for="base-delay">Base delay (ms)<input id="base-delay" type="number" min="0" max="2000" value="200" /></label>
       <div class="actions">
         <button id="run" type="button" class="btn">Run queue</button>
         <button id="abort" type="button" class="btn subtle" disabled>Abort all</button>
