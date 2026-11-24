@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Unit tests
+        run: node --test test/queue.test.mjs
       - name: Syntax check
         run: |
           node --check js/queue.js
@@ -23,3 +25,4 @@ jobs:
           test -f css/styles.css
           test -f js/queue.js
           test -f js/app.js
+          test -f test/queue.test.mjs

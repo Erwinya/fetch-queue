@@ -4,8 +4,7 @@ Demonstrates concurrent Fetch jobs with a concurrency pool, retries, and AbortCo
 
 ## Status
 
-Complete: queue helpers, accessible demo page, styles, and CI.
-
+Queue helpers, retry policy, unit tests, accessible demo, and CI.
 
 ## Screenshot
 
@@ -23,13 +22,28 @@ Uses public httpbin.org endpoints for demos.
 
 Abort all uses `AbortController` to cancel in-flight requests and stop the pool.
 
+## Retry policy
+
+- Retries network failures, HTTP `429`, and `5xx`.
+- Does not retry other `4xx` responses.
+- Delay: `min(maxDelayMs, baseDelayMs * 2^attempt)` (exponential backoff).
+- `mapPool` requires a positive integer concurrency.
+
+## Test
+
+```powershell
+node --test test/queue.test.mjs
+node --check js/queue.js
+node --check js/app.js
+```
+
 ## Module
 
 ```js
 import { mapPool, fetchWithRetry } from "./js/queue.js";
 
 const results = await mapPool(urls, 3, (url, _i, signal) =>
-  fetchWithRetry(url, { retries: 2, signal })
+  fetchWithRetry(url, { retries: 2, baseDelayMs: 200, signal })
 );
 ```
 
